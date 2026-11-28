@@ -41,9 +41,9 @@ REPO ?= "ghcr.io/grumpydumpty"
 ## targets
 ##
 
-.PHONY: all docs-build docs-serve docker-build docker-labels docker-shell docker-serve docker-stop docker-push clean list
+.PHONY: all docs-clean docs-build docs-serve docker-build docker-labels docker-shell docker-serve docker-stop docker-push list
 
-all: clean build docker-builder
+all: docs-clean build docker-builder
 
 ## build statics docs site
 docs-build:
@@ -54,7 +54,7 @@ docs-serve:
 	@mkdocs serve -f mkdocs.yml --dev-addr=0.0.0.0:80
 
 ## clean up generated docs site
-clean:
+docs-clean:
 	@rm -rf .site/
 
 ## build new docker image
@@ -99,7 +99,7 @@ docker-push:
 	#@docker push $(REPO)/$(IMAGE):$(TAG)
 
 ## clean up docker artifacts
-docker-clean: clean
+docker-clean: docs-clean
 	@docker rmi $(IMAGE):$(TAG)
 	@docker rmi $(IMAGE):latest
 	@docker system prune -f

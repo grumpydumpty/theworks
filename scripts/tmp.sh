@@ -36,11 +36,14 @@ function get_os_arch() {
 requirements_check() {
     commands=( awk bash curl gawk git grep jq less sed sha256sum sort tr tar unzip )
     for i in ${commands[*]}; do
-        echo ">> checking $i <<";
+        # echo ">> checking $i <<";
+        # command -v $i > /dev/null 2>&1 && { echo "$i is installed." >&2; }
         command -v $i > /dev/null 2>&1 || { echo "Error: $i is required but not installed." >&2; exit 1; }
     done
 }
 
+get_os
+get_os_arch
 requirements_check
 
 # OS=$(get_os)
