@@ -22,6 +22,10 @@ USER root:root
 #     add-apt-repository --yes --update ppa:ansible/ansible && \
 #     apt install ansible-core
 
+## add custom certificates
+COPY ./ca-bundle.pem /usr/local/share/ca-certificates/metro/ca-bundle.crt
+RUN update-ca-certificates
+
 ## install additional packages
 RUN apt-get update && \
     apt-get install --no-install-recommends -y \
